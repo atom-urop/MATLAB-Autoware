@@ -33,9 +33,8 @@ cfg.tauSteer = vs.steer_time_constant;
 cfg.tauAccel = vs.acc_time_constant;
 
 %% Steering-angle limits
-% Existing parameter source provides a shared limit.
-% Order: [front; rear]
-cfg.deltaMax = repmat(vp.max_steer_angle, 2, 1);
+% Order: [front; rear] (small 4WS car: front 60 deg, rear 30 deg)
+cfg.deltaMax = [vp.max_steer_angle; vp.max_steer_angle_rear];
 
 %% Commanded steering-rate limits
 % Preserve the existing controller's choice to use this value.
@@ -44,8 +43,11 @@ cfg.deltaMax = repmat(vp.max_steer_angle, 2, 1);
 % vehicle.sim.steer_rate_lim (5 rad/s) = simulator limit on the ACTUAL wheel rate.
 % omegaMax = limit on the rate of the COMMANDED angle (NMPC input), chosen lower for now.
 cfg.omegaMax = [1.0; 1.0];                 % [front; rear] rad/s
-assert(all(cfg.omegaMax <= vs.steer_rate_lim), ...
+% assert(all(cfg.omegaMax <= vs.steer_rate_lim), ...
+%     'Commanded rate limiassert(all(cfg.omegaMax <= [vs.steer_rate_lim; vs.steer_rate_lim_rear]), ...
+assert(all(cfg.omegaMax <= [vs.steer_rate_lim; vs.steer_rate_lim_rear]), ...
     'Commanded rate limit above the actuator rate limit.');
+
 
 %% Optional longitudinal-speed constraint
 % Remains undecided in the latest handwritten formulation.
@@ -108,6 +110,6 @@ cfg.nlpTol   = 1e-6;
 cfg.nlpTolStat = 1e-4;   % stationarity only
 cfg.maxIter  = 50;
 
-cfg.integrationSubsteps = 3;
-
+%cfg.integrationSubsteps = 3;
+cfg.integrationSubsteps = 12;   % RK4 step 0.12/12 = 0.01 s = tauSteer (3 steps -> 0.04 s -> unstable)
 end
