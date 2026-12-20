@@ -17,3 +17,8 @@ c_generated_code/
 
 # Simulation outputs
 Acados/Analysis/*.mat
+# dSPACE_parking: generated on every run of parking_init (solver build, Simulink cache)
+dSPACE_parking/Acados/c_generated_atom/
+dSPACE_parking/Acados/build/
+dSPACE_parking/**/slprj/
+dSPACE_parking/**/*.slxc
