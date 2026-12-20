@@ -18,7 +18,7 @@ end
 
 %% Add folders to the MATLAB path
 addpath(fullfile(repoRoot, "models"));
-addpath(fullfile(repoRoot, "Parameters"));
+addpath(fullfile(repoRoot, "Parameters"));  
 addpath(fullfile(repoRoot, "Buses"));
 addpath(genpath(fullfile(repoRoot, "Functions")));
 addpath(fullfile(repoRoot, "LUT"));
@@ -39,8 +39,9 @@ load(fullfile(repoRoot, "LUT", "LUT_rr_computation.mat"));
 createBuses;
 
 %% Open Simulink model
-open_system(fullfile(repoRoot, "models", "ATOM_simple_planning_simulator.slx"));
-% open_system(fullfile(repoRoot, "models", "ATOM_parking_chain.slx"));   % parking test bench (fmincon vs acados rows)
+%open_system(fullfile(repoRoot, "models", "ATOM_simple_planning_simulator.slx"));
+open_system(fullfile(repoRoot, "models", "ATOM_parking_stateflow.slx"));
+%open_system(fullfile(repoRoot, "models", "ATOM_parking_chain.slx"));   % parking test bench (fmincon vs acados rows)
 % Legacy models (2WS, lateral-only) are in models/legacy/
 
 %% Vehicle shape margin for parking scenario

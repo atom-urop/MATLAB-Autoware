@@ -11,7 +11,8 @@ g   = double(msg.data);
 x = ox + (0:W-1)*res;
 y = oy + (0:H-1)*res;
 
-figure('Name','costmap_generator / occupancy_grid');
+figure(1); clf;                                          % reuse one window instead of opening a new one per plan
+set(gcf, 'Name', 'costmap_generator / occupancy_grid');
 imagesc(x, y, g, 'AlphaData', (g>=100)*0.55);
 colormap(gca,[1 1 1; 0.85 0.25 0.25]);
 set(gca,'YDir','normal','Layer','top');

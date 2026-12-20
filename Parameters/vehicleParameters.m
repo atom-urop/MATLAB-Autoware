@@ -4,7 +4,8 @@
 % If something like:
 %
 %  const auto vehicle_info = autoware::vehicle_info_utils::VehicleInfoUtils(node).getVehicleInfo();
-%  const double wheelbase = vehicle_info.wheel_base_m;
+%  const double wheelbase = vehicle_inf
+% o.wheel_base_m;
 %
 % is found, wheel_base_m is just picking up the same value we find in
 % vehicle_info.param.yaml. The name is just re-written in /mnt/ssd/autoware/src/core/autoware_core/common/

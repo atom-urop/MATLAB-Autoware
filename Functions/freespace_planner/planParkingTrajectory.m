@@ -95,7 +95,7 @@ if reset_plan || isempty(cached_path)
 
     cm.grid = double(msg.data)/100;
 
-    drawOccupancyGrid(msg);
+    %drawOccupancyGrid(msg);
 
     % Rebuild the vehicle structure expected by Hybrid A*.
     vehicle.param.wheel_base      = veh(3);
@@ -132,6 +132,7 @@ if reset_plan || isempty(cached_path)
     end
 
     assignin('base', 'parking_path', cached_path);
+    plotPlan(struct('msg', msg), vehicle, cached_path);
     assignin('base', 'costmap_active', struct('msg', msg));
 end
 
