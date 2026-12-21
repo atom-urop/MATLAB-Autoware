@@ -290,7 +290,8 @@ function hit = collisionCheck(costmap, vehicle, x, y, theta)
 p = vehicle.param;
 
 % The 0.5 m total enlargement gives 0.5 m clearance on every side.
-margin = 0.5;%0.5
+margin = 0.5*p.wheel_base/2.0;   % wheel base of the new small vehicle/wheel base of ATOM is considered as a scaling factor for the scenes and margins
+
 
 back = -(p.rear_overhang + margin/2);
 front = ...

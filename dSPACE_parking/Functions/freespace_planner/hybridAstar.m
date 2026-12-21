@@ -16,21 +16,21 @@ function path = hybridAstar(costmap, vehicle, start_pose, goal_pose)
 % Ours is still optimistic, just weaker, so the search explores more nodes.
 
 theta_size = 120;                      % yaml
-
+k = vehicle.param.wheel_base/2.0;      % ATOM wheel base 2.0 m -> k = 1 for ATOM
 
 
 %% WEIGHTS
 curve_w    = 0.5;   
 reverse_w = 0.7;   % curve_weight, reverse_weight
-dir_w      = 2.0;   
+dir_w      = 2.0*k;   
 heur_w    = 3.7;%5 %1.2   % direction_change_weight, distance_heuristic_weight
-steer_change_w = 0.1; % The weight used for the steering rate 
+steer_change_w = 0.1*k; % The weight used for the steering rate 
 clearance_w = 5;%0.5          % Experimental starting weight to an obstacle
-clearance_preferred = 0.6;  % Preferred additional clearance to an obstacle [m]
+clearance_preferred = 0.6*k;  % Preferred additional clearance to an obstacle [m]
 
 
-lon_r = 0.25;
-lat_r = 0.15;
+lon_r = 0.25*k;
+lat_r = 0.15*k;
 ang_r = deg2rad(2); %goal pose tolerance
 
 %% Heuristics
@@ -48,7 +48,7 @@ kappa_max = 2*sin(delta_max) / vehicle.param.wheel_base;
 
 
 turning_steps  = 2;%it was 5
-step  = 0.5;                           % expansion_distance
+step  = 0.5*k;                           % expansion_distance
 
 % 1 = counter-phase only
 % 2 = counter-phase and in-phase
@@ -198,9 +198,11 @@ for iter = 1:max_iter
         % Same samples as before: every res/2 along the 0.5 m arc.
         steer_res = vehicle.param.max_steer_angle * ...
             max_turning_ratio / turning_steps;
+        steer_res_r = vehicle.param.max_steer_angle_rear * ...
+            max_turning_ratio / turning_steps;          % rear axle: own limit
 
         steer_f = front_index * steer_res;
-        steer_r = rear_index  * steer_res;
+        steer_r = rear_index  * steer_res_r;
 
         distance = step;
         if is_back
@@ -290,9 +292,10 @@ if found
     path = nodes(flip(ch), [1 2 3 6 7 8 9]);
 
     % Columns 5 and 6 are steering INDICES. Convert them to radians.
-    steer_res = vehicle.param.max_steer_angle * max_turning_ratio / turning_steps;
+    steer_res   = vehicle.param.max_steer_angle      * max_turning_ratio / turning_steps;
+    steer_res_r = vehicle.param.max_steer_angle_rear * max_turning_ratio / turning_steps;
     path(:,5) = path(:,5) * steer_res;      % front wheel angle [rad]
-    path(:,6) = path(:,6) * steer_res;      % rear  wheel angle [rad]
+    path(:,6) = path(:,6) * steer_res_r;      % rear  wheel angle [rad]
 
     fprintf('plan found: %.2f m, %d reversals, %d iterations\n', ...
         sum(hypot(diff(path(:,1)),diff(path(:,2)))), nnz(diff(path(:,4))~=0), iter);

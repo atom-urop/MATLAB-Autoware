@@ -105,6 +105,7 @@ if reset_plan || isempty(cached_path)
     vehicle.param.left_overhang   = veh(7);
     vehicle.param.right_overhang  = veh(8);
     vehicle.param.max_steer_angle = veh(10);
+    vehicle.param.max_steer_angle_rear = veh(30);   % rear limit (small 4WS car)
 
     assignin('base', 'costmap_active', struct('msg', msg));
     assignin('base', 'parking_path', zeros(0,7));

@@ -10,6 +10,7 @@ assert(isstruct(vehicle) ...
 
 vp = vehicle.param;
 vs = vehicle.sim;
+k = vp.wheel_base/2.0;
 
 %% Model identity
 cfg.modelName = 'atom_4ws_nmpc';
@@ -56,13 +57,13 @@ cfg.vxBounds = [];
 %% Collision clearance: controller setting
 % Same convention as the existing parking controller:
 % 0.5 m total expansion means 0.25 m on each face.
-cfg.collisionMargin = 0.4;%0.5;
+cfg.collisionMargin = 0.4*vp.wheel_base/2.0;   % ATOM 0.4 m, scaled to the vehicle
 
 %% Soft collision constraints
 % Quadratic penalty on how far a car corner is outside its corridor.
 % Keeps every QP feasible; violations stay at the millimetre level
 % whenever the corridor can be respected.
-cfg.softWeight = 1e5;
+cfg.softWeight = 1e5/k^2;
 
 marginPerFace = cfg.collisionMargin / 2;
 
@@ -99,8 +100,8 @@ cfg.np = 1 + 2*cfg.nFaces + cfg.nFaces + 4;
 % with EULER scaling -> W = 2*w/Ts, terminal W_e = 2*w.
 % Rate term: fmincon penalises 0.1*(Ts*omega)^2 -> 0.1*Ts^2 on omega.
 Ts     = cfg.Tcontroller;
-wState = [10; 10; 1; 0.1; 0.1];          % X, Y, psi, deltaF, deltaR
-wRate  = 0.1*Ts^2*[1; 1];                % omegaF, omegaR
+wState = [10/k^2; 10/k^2; 1; 0.1; 0.1];  % X, Y scaled by 1/k^2; psi, deltaF, deltaR unchanged
+wRate  = 0.1*Ts^2*[1; 1];                % omegaF, omegaR               % omegaF, omegaR
 cfg.wRunning  = 2*[wState; wRate]/Ts;    % diag(500,500,50,5,5,0.008,0.008)
 cfg.wTerminal = 2*wState;                % diag(20,20,2,0.2,0.2)
 

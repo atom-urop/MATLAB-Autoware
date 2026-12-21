@@ -24,7 +24,7 @@ stanley_params;          % needed by createBuses (stanley.average_num -> OffsetS
 createBuses;
 
 %% Vehicle shape margin for the parking scenario (vehicle_shape_margin_m)
-margin = 0.5;   % ATOM value from the yaml - to be scaled for the small car
+margin = 0.5*vehicle.param.wheel_base/2.0;   % ATOM 0.5 m, scaled to the vehicle
 p  = vehicle.param;
 Lv = p.front_overhang + p.wheel_base + p.rear_overhang + margin;
 Wv = p.wheel_tread + p.left_overhang + p.right_overhang + margin;

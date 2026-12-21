@@ -26,6 +26,7 @@ max_steer = ...
     vehicle.param.max_steer_angle * max_turning_ratio;
 
 steer_res = max_steer / turning_steps;
+steer_res_r = vehicle.param.max_steer_angle_rear * max_turning_ratio / turning_steps;   % rear axle
 
 %% Construct the selected steering set
 
@@ -150,7 +151,7 @@ for is_back = [false true]
         mode        = steering_pairs(k,3);
 
         steer_f = front_index * steer_res;
-        steer_r = rear_index  * steer_res;
+        steer_r = rear_index  * steer_res_r;
 
         [x2,y2,th2] = bicycleGetPose( ...
             x,y,th, ...

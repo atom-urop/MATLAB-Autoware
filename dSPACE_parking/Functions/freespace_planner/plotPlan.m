@@ -57,8 +57,8 @@ for k = idx
         col = [0.10 0.45 0.90];        % forward
     end
     plot(ax, B(1,:), B(2,:), '-', 'Color', col, 'LineWidth', 1.0);
-    plot(ax, [path(k,1), path(k,1)+1.2*cos(th)], ...
-             [path(k,2), path(k,2)+1.2*sin(th)], '-', 'Color', col, 'LineWidth', 0.8);
+    plot(ax, [path(k,1), path(k,1)+1.2*p.wheel_base/2.0*cos(th)], ...
+             [path(k,2), path(k,2)+1.2*p.wheel_base/2.0*sin(th)], '-', 'Color', col, 'LineWidth', 0.8);
 end
 
 plot(ax, path(:,1), path(:,2), 'k-', 'LineWidth', 1.2);
@@ -70,7 +70,7 @@ sw = find(diff(path(:,4)) ~= 0);             % gear changes
 plot(ax, path(sw,1), path(sw,2), 'ks', 'MarkerSize', 9, 'LineWidth', 1.5);
 
 axis(ax,'equal'); grid(ax,'on');
-xlim(ax,[-16 16]); ylim(ax,[-14 14]);
+xlim(ax,[-16 16]*p.wheel_base/2.0); ylim(ax,[-14 14]*p.wheel_base/2.0);
 xlabel(ax,'x [m]'); ylabel(ax,'y [m]');
 title(ax, sprintf('planned maneuver:  %.2f m,  %d gear reversals,  %d poses', ...
       sum(hypot(diff(path(:,1)), diff(path(:,2)))), numel(sw), size(path,1)));
